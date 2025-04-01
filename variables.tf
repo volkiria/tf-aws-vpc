@@ -13,48 +13,46 @@ variable "vpc_cidr" {
   type        = string
 }
 
+variable "disable_internet_gateway" {
+  description = "Disable Internet Gateway"
+  type        = bool
+  default     = false
+}
+
 variable "public_subnets" {
   description = "The map of public subnets to be created in the VPC"
-  type        = map(object({
-        subnet_name_suffix = string
-        subnet_cidr = string
-        az = string
-        create_nat = optional(bool, false)
-        auto_assign_pub_ip = optional(bool, false)
+  type = map(object({
+    subnet_name_suffix    = string
+    subnet_cidr           = string
+    az                    = string
+    create_nat            = optional(bool, false)
+    auto_assign_public_ip = optional(bool, false)
   }))
-  default     = {}
+  default = {}
 }
 
 variable "private_subnets" {
   description = "The map of the private subnets to be created in the VPC"
-  type        = map(object({
+  type = map(object({
     subnet_name_suffix = string
-    subnet_cidr = string
-    az = string
-    default_gateway = optional(string,"disabled")
-    nat_az = optional(string, "")
-    tgw_att_id = optional(string, null)
+    subnet_cidr        = string
+    az                 = string
+    default_gateway    = optional(string, "disabled")
+    nat_az             = optional(string, "")
   }))
-  default     = {}
+  default = {}
   validation {
     condition = alltrue(
-      [ for subnet in keys(var.private_subnets) : contains(["nat", "tgw", "disabled"],var.private_subnets[subnet].default_gateway) ]
+      [for subnet in keys(var.private_subnets) : contains(["nat", "disabled"], var.private_subnets[subnet].default_gateway)]
     )
-    error_message = "Valid values for var: default_route are (nat, tgw, disabled)."
+    error_message = "Valid values for var: default_route are (nat, disabled)."
   }
-}
-
-
-variable "disable_internet_gateway" {
-  description = "Disable Internet Gateway"
-  type        = bool
-  default = false
 }
 
 variable "tags" {
   description = "The map of tags to be assigned to resources"
   type        = map(string)
-  default = {}
+  default     = {}
 }
 
 

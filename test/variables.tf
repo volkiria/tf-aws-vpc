@@ -15,39 +15,39 @@ variable "vpc_cidr" {
 
 variable "public_subnets" {
   description = "The map of public subnets to be created in the VPC"
-  type        = map(object({
+  type = map(object({
     subnet_name_suffix = string
-    subnet_cidr = string
-    az = string
-    create_nat = optional(bool, false)
+    subnet_cidr        = string
+    az                 = string
+    create_nat         = optional(bool, false)
     auto_assign_pub_ip = optional(bool, false)
   }))
-  default     = {}
+  default = {}
 }
 
 variable "private_subnets" {
   description = "The map of the private subnets to be created in the VPC"
-  type        = map(object({
+  type = map(object({
     subnet_name_suffix = string
-    subnet_cidr = string
-    az = string
-    default_gateway = optional(string, null)
-    nat_az = optional(string, null)
-    tgw_att_id = optional(string, null)
+    subnet_cidr        = string
+    az                 = string
+    default_gateway    = optional(string, null)
+    nat_az             = optional(string, null)
+    tgw_att_id         = optional(string, null)
   }))
-  default     = {}
+  default = {}
 }
 
 variable "disable_internet_gateway" {
   description = "Disable Internet Gateway"
   type        = bool
-  default = false
+  default     = false
 }
 
 variable "tags" {
   description = "The map of tags to be assigned to resources"
   type        = map(string)
-  default = {}
+  default     = {}
 }
 
 
