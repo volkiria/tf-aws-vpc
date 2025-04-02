@@ -20,7 +20,13 @@ variable "vpc_id" {
 }
 
 variable "nat_enable" {
-  description = "The object that defined parameters of the NAT gateway to be created"
+  description = "The object that defines a flag element for the NAT gateway to be created"
+  type        = map(bool)
+  default     = {}
+}
+
+variable "default_route_enable" {
+  description = "The object that defines a flag element for the default route to be created"
   type        = map(bool)
   default     = {}
 }
@@ -37,12 +43,6 @@ variable "igw_id" {
   type        = string
   nullable    = true
   default     = null
-}
-
-variable "disable_default_route" {
-  description = "Flag that indicates that subnet should not have default route in the routing table"
-  type        = bool
-  default     = false
 }
 
 variable "subnet_type" {

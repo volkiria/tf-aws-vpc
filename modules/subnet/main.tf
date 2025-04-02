@@ -6,7 +6,7 @@ locals {
     igw_id = local.igw_id
     nat_id = local.nat_id
   }
-  default_route = var.disable_default_route || local.no_default_gateway ? {} : local.default_route_def
+  default_route = local.no_default_gateway ? {} : local.default_route_def
 }
 
 resource "aws_subnet" "this" {
@@ -62,7 +62,7 @@ resource "aws_route_table" "this" {
 }
 
 resource "aws_route" "default_route_ipv4" {
-  count = var.disable_default_route ? 0 : 1
+  for_each = var.default_route_enable
 
   destination_cidr_block = "0.0.0.0/0"
   route_table_id         = aws_route_table.this.id
