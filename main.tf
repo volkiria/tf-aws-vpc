@@ -1,6 +1,6 @@
 locals {
   nat_exists          = length([for subnet, parameters in var.public_subnets : true if parameters.create_nat]) > 0 && var.disable_internet_gateway != true
-  nat_gateways        = { for subnet, parameters in var.public_subnets : "${var.region}${parameters.az}" => module.public_subnets[subnet].nat_id["${var.region}${parameters.az}"] if parameters.create_nat }
+  nat_gateways        = { for subnet, parameters in var.public_subnets : "${var.region}${parameters.az}" => module.public_subnets[subnet].nat_id["${var.region}${parameters.az}"] if parameters.create_nat && var.disable_internet_gateway != true }
   default_nat_gateway = local.nat_exists ? local.nat_gateways[keys(local.nat_gateways)[0]] : null
 }
 
