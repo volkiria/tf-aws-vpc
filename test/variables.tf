@@ -50,4 +50,8 @@ variable "tags" {
   default     = {}
 }
 
-
+variable "enable_regional_nat" {
+  description = "Enable a regional NAT gateway (explicit configuration for the subnet takes preference for smoth migration)"
+  type        = bool
+  default     = false
+}
