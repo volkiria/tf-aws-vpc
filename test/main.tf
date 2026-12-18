@@ -8,5 +8,6 @@ module "vpc" {
   private_subnets          = var.private_subnets
   tags                     = var.tags
   disable_internet_gateway = var.disable_internet_gateway
+  enable_regional_nat      = var.enable_regional_nat
 }
 

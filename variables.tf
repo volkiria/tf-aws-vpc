@@ -19,6 +19,12 @@ variable "disable_internet_gateway" {
   default     = false
 }
 
+variable "enable_regional_nat" {
+  description = "Enable a regional NAT gateway (overrides per subnet configuration of NAT gateways)"
+  type        = bool
+  default     = false
+}
+
 variable "public_subnets" {
   description = "The map of public subnets to be created in the VPC"
   type = map(object({
