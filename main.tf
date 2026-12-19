@@ -42,6 +42,8 @@ resource "aws_nat_gateway" "regional" {
       Name = "${var.vpc_name}-nat"
     }
   )
+
+  depends_on = [aws_internet_gateway.this]
 }
 
 module "public_subnets" {
