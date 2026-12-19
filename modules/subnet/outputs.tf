@@ -1,4 +1,8 @@
 
+output "availability_zone" {
+  value = aws_subnet.this.availability_zone
+}
+
 output "subnet_id" {
   value = aws_subnet.this.id
 }
