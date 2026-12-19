@@ -42,6 +42,8 @@ resource "aws_nat_gateway" "regional" {
       Name = "${var.vpc_name}-nat"
     }
   )
+
+  depends_on = [aws_internet_gateway.this]
 }
 
 module "public_subnets" {
@@ -67,7 +69,7 @@ module "private_subnets" {
   subnet_cidr          = each.value.subnet_cidr
   az                   = "${var.region}${each.value.az}"
   vpc_id               = aws_vpc.this.id
-  subnet_type          = "public"
+  subnet_type          = "private"
   default_route_enable = each.value.default_gateway == "nat" && local.nat_exists ? { enabled = true } : {}
   nat_id               = lookup(local.nat_gateways, "${var.region}${each.value.nat_az}", local.default_nat_gateway)
   tags                 = var.tags

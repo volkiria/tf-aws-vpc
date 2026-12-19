@@ -96,6 +96,7 @@ No external modules.
 | [vpc_name](#input_vpc_name)                                 | The name of the VPC                                                                                                                                                                               | `string`      | n/a    |   yes    |
 | [vpc_cidr](#input_vpc_cidr)                                 | The CIDR range to be assigned to VPC                                                                                                                                                              | `string`      | n/a    |   yes    |
 | [disable_internet_gateway](#input_disable_internet_gateway) | Flag that indicates if Internet Gateway should or should not be created. If set to `true` then default gateway for public subnets will not be created as well as NAT gateway will not be created. | `bool`        | `false` |    no    |
+| [enable_regional_nat](#input_enable_regional_nat) | Flag that indicates if regional NAT needs to be created. Currently only automatic mode is supported. | `bool`        | `false` |    no    |
 | [public_subnets](#input_public_subnets)                     | The map of public subnets to be created in the VPC                                                                                                                                                | `map(object)` | `{}`   |    no    |
 | [private_subnets](#input_private_subnets)                   | The map of private subnets to be created in the VPC                                                                                                                                               | `map(object)` | `{}`   |    no    |
 | [tags](#input_tags)                                         | The map of tags to be assigned to resources                                                                                                                                                       | `map(string)` | `{}`   |    no    |
@@ -198,6 +199,28 @@ private subnets = {
 }
 ```
 
+### Inputs - enable_regional_nat
+
+The approach implemented with the current version of the module is aiming a controlled migration from zonal NAT gateways to regional NAT gateway. When regional NAT gateway is enabled it will be created and assigned as the default. The change of the default route for the subnet to use regional NAT gateway will only be applied if subnet was configured to use default NAT gateway. Any explicit configuration that subnets have configured will override if the configured NAT gateway exists.
+
+To migrate from zonal NAT to regional NAT for existing subnet, the "default_gateway" parameter for the subnet should be set to "nat", but "nat_az" should be either undefined or nat gateway for the particular AZ should not available. For smoth migration it is recommended to remove nat_az parameter from the subnet configuration.
+
+Examples:
+```
+private subnets = {
+  prv-1 = {
+    subnet_name_suffix = "private"
+    subnet_cidr = "172.20.2.0/24"
+    az = "c"
+    default_gateway = "nat"
+  }
+}
+```
+
 ## Outputs
 
-No outputs.
+| Name                                       | Description                                                                    | Type          |
+|--------------------------------------------|--------------------------------------------------------------------------------|---------------|
+| [vpc_id](#output_vpc_id)                   | The ID of the VPC created by the module                                        | `string`      |
+| [public_subnets](#output_public_subnets)   | The map of public subnets created by the module referring their respective AZ  | `map(string)` |
+| [private_subnets](#output_private_subnets) | The map of private subnets created by the module referring their respective AZ | `map(string)` |
