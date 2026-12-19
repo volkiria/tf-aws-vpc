@@ -219,8 +219,8 @@ private subnets = {
 
 ## Outputs
 
-| Name                                       | Description                                                                    | Type           |
-|--------------------------------------------|--------------------------------------------------------------------------------|----------------|
-| [vpc_id](#output_vpc_id)                   | The ID of the VPC created by the module                                        | `string`       |
-| [public_subnets](#output_public_subnets)   | The map of public subnets created by the module referring their respective AZ  | `map(object)`  |
-| [private_subnets](#output_private_subnets) | The map of private subnets created by the module referring their respective AZ | `map(object)`  |
+| Name                                       | Description                                                                    | Type          |
+|--------------------------------------------|--------------------------------------------------------------------------------|---------------|
+| [vpc_id](#output_vpc_id)                   | The ID of the VPC created by the module                                        | `string`      |
+| [public_subnets](#output_public_subnets)   | The map of public subnets created by the module referring their respective AZ  | `map(string)` |
+| [private_subnets](#output_private_subnets) | The map of private subnets created by the module referring their respective AZ | `map(string)` |
