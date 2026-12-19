@@ -20,7 +20,7 @@ variable "disable_internet_gateway" {
 }
 
 variable "enable_regional_nat" {
-  description = "Enable a regional NAT gateway (overrides per subnet configuration of NAT gateways)"
+  description = "Enable a regional NAT gateway (explicit configuration for the subnet takes preference for smooth migration)"
   type        = bool
   default     = false
 }
