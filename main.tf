@@ -1,9 +1,9 @@
 locals {
-  enable_regional_nat = var.enable_regional_nat && var.disable_internet_gateway != true ? { enabled = true } : {}
-  regional_nat_gateway = { for index, parameters in aws_nat_gateway.regional: "regional" => aws_nat_gateway.regional["enabled"].id }
-  nat_gateways        = var.disable_internet_gateway == true ? {} : merge(local.regional_nat_gateway,{ for subnet, parameters in var.public_subnets : "${var.region}${parameters.az}" => module.public_subnets[subnet].nat_id["${var.region}${parameters.az}"] if parameters.create_nat })
-  nat_exists          = length(local.nat_gateways) > 0 == true
-  default_nat_gateway = local.nat_exists == false || var.disable_internet_gateway == true ? null : lookup(local.nat_gateways,"regional",local.nat_gateways[keys(local.nat_gateways)[0]])
+  enable_regional_nat  = var.enable_regional_nat && var.disable_internet_gateway != true ? { enabled = true } : {}
+  regional_nat_gateway = { for index, parameters in aws_nat_gateway.regional : "regional" => aws_nat_gateway.regional["enabled"].id }
+  nat_gateways         = var.disable_internet_gateway == true ? {} : merge(local.regional_nat_gateway, { for subnet, parameters in var.public_subnets : "${var.region}${parameters.az}" => module.public_subnets[subnet].nat_id["${var.region}${parameters.az}"] if parameters.create_nat })
+  nat_exists           = length(local.nat_gateways) > 0 == true
+  default_nat_gateway  = local.nat_exists == false || var.disable_internet_gateway == true ? null : lookup(local.nat_gateways, "regional", local.nat_gateways[keys(local.nat_gateways)[0]])
 }
 
 resource "aws_vpc" "this" {
@@ -32,7 +32,7 @@ resource "aws_internet_gateway" "this" {
 }
 
 resource "aws_nat_gateway" "regional" {
-  for_each = local.enable_regional_nat
+  for_each          = local.enable_regional_nat
   vpc_id            = aws_vpc.this.id
   availability_mode = "regional"
 

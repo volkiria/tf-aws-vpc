@@ -33,6 +33,7 @@ variable "public_subnets" {
     az                    = string
     create_nat            = optional(bool, false)
     auto_assign_public_ip = optional(bool, false)
+    tags                  = optional(map(string), {})
   }))
   default = {}
 }
@@ -45,6 +46,7 @@ variable "private_subnets" {
     az                 = string
     default_gateway    = optional(string, "disabled")
     nat_az             = optional(string, "")
+    tags               = optional(map(string), {})
   }))
   default = {}
   validation {
