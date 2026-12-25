@@ -3,3 +3,4 @@
 .terraform*
 .terragrunt
 terraform.tfstate*
+.ignore_*

@@ -9,3 +9,7 @@ output "public_subnets" {
 output "private_subnets" {
   value = module.vpc.private_subnets
 }
+
+output "tgw_subnets" {
+  value = module.vpc.tgw_subnets
+}

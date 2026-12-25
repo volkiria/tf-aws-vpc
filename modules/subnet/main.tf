@@ -1,10 +1,12 @@
 locals {
   igw_id             = var.igw_id
-  nat_id             = var.igw_id == null ? var.nat_id : null
-  no_default_gateway = local.igw_id == null && local.nat_id == null
+  tgw_id             = var.igw_id == null ? var.tgw_id : null
+  nat_id             = var.igw_id == null && var.tgw_id == null ? var.nat_id : null
+  no_default_gateway = local.igw_id == null && local.nat_id == null && local.tgw_id == null
   default_route_def = {
     igw_id = local.igw_id
     nat_id = local.nat_id
+    tgw_id = local.tgw_id
   }
   default_route = local.no_default_gateway ? {} : local.default_route_def
 }
@@ -68,6 +70,7 @@ resource "aws_route" "default_route_ipv4" {
   route_table_id         = aws_route_table.this.id
   gateway_id             = local.default_route.igw_id
   nat_gateway_id         = local.default_route.nat_id
+  transit_gateway_id     = local.default_route.tgw_id
 }
 
 resource "aws_route_table_association" "this" {

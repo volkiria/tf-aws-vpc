@@ -32,7 +32,14 @@ variable "default_route_enable" {
 }
 
 variable "nat_id" {
-  description = "ID of the NAT to be used (for private subnets)"
+  description = "ID of the NAT to be used as default gateway (for private subnets)"
+  type        = string
+  nullable    = true
+  default     = null
+}
+
+variable "tgw_id" {
+  description = "ID of the TGW to be used as default gateway (for private subnets)"
   type        = string
   nullable    = true
   default     = null
