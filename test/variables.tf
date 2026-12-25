@@ -55,3 +55,22 @@ variable "enable_regional_nat" {
   type        = bool
   default     = false
 }
+
+variable "tgw_map" {
+  description = "The map of TGWs that need to be attached to the VPC; where the key is a unique index of the TGW in a map and the value is referring TGW ID and flag indicating weather this is the default TGW"
+  type = map(object({
+    tgw_id  = string
+    default = optional(bool, false)
+  }))
+  default = {}
+}
+
+variable "tgw_subnets" {
+  description = "The map of the isolated subnets to only host TGW attachment interfaces to the VPC" # Best practice for TGW attachments
+  type = map(object({
+    subnet_name_suffix = optional(string, "tgw")
+    subnet_cidr        = string
+    az                 = string
+  }))
+  default = {}
+}
