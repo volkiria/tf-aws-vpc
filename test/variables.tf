@@ -33,7 +33,7 @@ variable "private_subnets" {
     az                 = string
     default_gateway    = optional(string, null)
     nat_az             = optional(string, null)
-    tgw_att_id         = optional(string, null)
+    tgw_map_key         = optional(string, null)
   }))
   default = {}
 }

@@ -60,7 +60,7 @@ module "public_subnets" {
   nat_enable           = each.value.create_nat && var.disable_internet_gateway != true ? { enabled = true } : {}
   default_route_enable = var.disable_internet_gateway ? {} : { enabled = true }
   igw_id               = var.disable_internet_gateway ? null : aws_internet_gateway.this[0].id
-  tags                 = var.tags
+  tags                 = merge(var.tags,each.value.tags)
 }
 
 module "private_subnets" {
@@ -76,7 +76,7 @@ module "private_subnets" {
   igw_id               = null
   nat_id               = each.value.default_gateway != "nat" ? null : lookup(local.nat_gateways, "${var.region}${each.value.nat_az}", local.default_nat_gateway)
   tgw_id               = each.value.default_gateway != "tgw" ? null : lookup(var.tgw_map, each.value.tgw_map_key, null) != null ? var.tgw_map[each.value.tgw_map_key].tgw_id : local.default_tgw
-  tags                 = var.tags
+  tags                 = merge(var.tags,each.value.tags)
 }
 
 module "tgw_subnets" {
@@ -89,7 +89,7 @@ module "tgw_subnets" {
   vpc_id               = aws_vpc.this.id
   subnet_type          = "tgw"
   default_route_enable = {}
-  tags                 = var.tags
+  tags                 = merge(var.tags,each.value.tags)
 }
 
 resource "aws_ec2_transit_gateway_vpc_attachment" "this" {
