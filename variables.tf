@@ -19,9 +19,6 @@ variable "enable_dns_hostnames" {
   default     = true
 }
 
-
-
-
 variable "disable_internet_gateway" {
   description = "Disable Internet Gateway"
   type        = bool
@@ -68,7 +65,7 @@ variable "private_subnets" {
 }
 
 variable "tgw_map" {
-  description = "The map of TGW IDs that need to be attached to the VPC; where the key is a unique index of the TGW and the value is TGW ID"
+  description = "The map of TGW IDs that need to be attached to the VPC; where the key is a unique index of the TGW and the values are TGW ID and default flag"
   type = map(object({
     tgw_id  = string
     default = optional(bool, false)
@@ -86,6 +83,7 @@ variable "tgw_subnets" {
     subnet_name_suffix = optional(string, "tgw")
     subnet_cidr        = string
     az                 = string
+    tags               = optional(map(string), {})
   }))
   default = {}
   validation {
